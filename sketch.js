@@ -13,20 +13,15 @@ let audioIndexStep = 0.35;
 // Color system - Royal and Navy Blue, White, Black scheme
 // Original Red scheme (commented):
 let clr1 = [
-  [255, 255, 255],  // Pure White
-  [242, 238, 233],  // Cream/Off-white
-  [230, 240, 250],  // Very Light Blue
-  [173, 196, 212],  // Dusty Blue (flowers)
-  [211, 176, 188],  // Mauve Pink (flowers)
-  [245, 225, 230],  // Light Blush Pink
-  [255, 250, 245],  // Ivory White
-  [66, 83, 107],    // Navy Blue (text)
-  [188, 143, 143],  // Rose Gold/Dusty Rose
-  [250, 250, 250]   // Off White
+  [120, 0, 0],      // #780000 - Dark Red
+  [193, 18, 31],    // #c1121f - Red
+  [253, 240, 213],  // #fdf0d5 - Cream/Beige
+  [0, 48, 73],      // #003049 - Dark Blue
+  [102, 155, 188]   // #669bbc - Medium Blue
 ];
 
 
-let clr1Len = 10;
+let clr1Len = 5;
 let clr1Num = 260;
 let clr1Cnt = -1;
 let clr1Blk = Math.floor(clr1Num / clr1Len);
@@ -85,7 +80,7 @@ function preload() {
 
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
-  background(235)
+  background(102, 155, 188); // #fdf0d5
   
   WIDTH = width;
   HEIGHT = height;
@@ -130,9 +125,9 @@ function draw() {
 
   strokeWeight(0.1)
   
-  // Draw white background only when text is visible
+  // Draw cream background only when text is visible
   if (currentText >= 0) {
-    background(255);
+    background(102, 155, 188); // #fdf0d5
   }
   
   // Lighting
@@ -241,7 +236,7 @@ function createTextOverlay() {
   textOverlay.style('font-size', '64px');
   textOverlay.style('font-weight', '400');
   textOverlay.style('font-style', 'normal');
-  textOverlay.style('color', 'rgb(66, 83, 107)'); // Navy blue
+  textOverlay.style('color', 'rgb(255,255,255)'); // #003049 - Dark Blue
   textOverlay.style('text-shadow', 'none');
   textOverlay.style('opacity', '0');
   textOverlay.style('transition', 'opacity 0.8s ease, transform 0.8s ease');
